@@ -1,59 +1,106 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Unbounded', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  background: #0c0c14;
+}
+
 body {
-  font-family: 'Nunito', sans-serif;
-  background: #f5f6fa;
+  font-family: 'Manrope', sans-serif;
+  background: #0c0c14;
+  color: #e8e8ef;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   max-width: 480px;
   margin: 0 auto;
   min-height: 100dvh;
-  background: #f5f6fa;
   position: relative;
+  overflow-x: hidden;
 }
 
 /* Custom scrollbar hide */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Smooth page transitions */
+/* Page transition */
 .page-enter {
-  animation: fadeIn 0.25s ease-out;
+  animation: pageIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Card stagger */
+.card-enter {
+  animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.slide-up {
-  animation: slideUp 0.35s ease-out both;
+/* Bottom sheet */
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-enter {
+  animation: sheetUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Pulse animation for new badge */
-@keyframes pulse-badge {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.15); }
+/* Overlay */
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.pulse-badge {
-  animation: pulse-badge 2s ease-in-out infinite;
+.overlay-enter {
+  animation: overlayIn 0.25s ease-out;
+}
+
+/* Glow effect */
+.glow-teal {
+  box-shadow: 0 0 30px rgba(0, 210, 190, 0.15), 0 0 60px rgba(0, 210, 190, 0.05);
+}
+.glow-amber {
+  box-shadow: 0 0 30px rgba(255, 170, 0, 0.15), 0 0 60px rgba(255, 170, 0, 0.05);
+}
+
+/* Shimmer on urgent */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #ffaa00, #ff6b00, #ffaa00);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
 }
